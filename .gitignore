@@ -1,0 +1,14 @@
+/config/config.local.php
+/.env
+/storage/logs/*
+/storage/cache/*
+/public/uploads/*
+!/storage/logs/.gitkeep
+!/storage/cache/.gitkeep
+!/public/uploads/.gitkeep
+*.sql
+*.zip
+*.tar
+*.tar.gz
+*.log
+
