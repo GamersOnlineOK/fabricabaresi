@@ -14,8 +14,20 @@ entregas de Fábrica Baresi.
 
 ## Estado
 
-El proyecto está en fase de relevamiento funcional. El sistema anterior se usa
-únicamente como fuente para entender procesos y preparar la futura migración.
+El proyecto ya cuenta con una base instalable inicial. El sistema anterior se
+usa únicamente como fuente para entender procesos y preparar la futura
+migración.
+
+## Instalación
+
+La instalación se realiza desde el navegador, al estilo de PrestaShop:
+
+1. Subir los archivos.
+2. Abrir el dominio.
+3. Completar requisitos, MySQL, empresa y administrador.
+4. El sistema ejecuta las migraciones y bloquea el instalador.
+
+Ver [`README-INSTALACION.md`](README-INSTALACION.md).
 
 Documentación:
 

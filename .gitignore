@@ -2,13 +2,14 @@
 /.env
 /storage/logs/*
 /storage/cache/*
-/public/uploads/*
+/uploads/*
 !/storage/logs/.gitkeep
 !/storage/cache/.gitkeep
-!/public/uploads/.gitkeep
+!/uploads/.gitkeep
+!/uploads/.htaccess
 *.sql
+!/database/migrations/*.sql
 *.zip
 *.tar
 *.tar.gz
 *.log
-
