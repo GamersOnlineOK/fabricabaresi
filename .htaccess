@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+RewriteRule ^(?:app|bootstrap|config|database|docs|storage|tests|scripts|\.github)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:README(?:-INSTALACION)?\.md|\.gitignore)$ - [F,L,NC]
+
+<FilesMatch "(^\.|\.sql$|\.log$|\.lock$|config\.local\.php$)">
+    Require all denied
+</FilesMatch>
+

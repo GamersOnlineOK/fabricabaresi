@@ -1,0 +1,3 @@
+<header class="page-header"><div><span>Seguridad</span><h1>Auditoría</h1></div><p>Últimos 200 eventos críticos del sistema.</p></header>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>ID</th><th>IP</th></tr></thead><tbody><?php foreach ($events as $row): ?><tr><td><?= h($row['created_at']) ?></td><td><?= h($row['user_name'] ?: 'Sistema') ?></td><td><?= h($row['action']) ?></td><td><?= h($row['entity']) ?></td><td><?= h($row['entity_id']) ?></td><td><?= h($row['ip']) ?></td></tr><?php endforeach; ?></tbody></table></div></section>
+
