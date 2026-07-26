@@ -1,0 +1,9 @@
+.git
+.github
+config/config.local.php
+storage/installed.lock
+storage/logs/*
+storage/cache/*
+uploads/*
+*.zip
+

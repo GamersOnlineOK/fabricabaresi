@@ -24,6 +24,9 @@ final class Database
         }
 
         try {
+            if (!preg_match('/^[a-zA-Z0-9._:-]+$/', $host) || $port < 1 || $port > 65535) {
+                throw new RuntimeException('El servidor de base de datos no es válido.');
+            }
             $this->connection = new PDO(
                 "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4",
                 $user,

@@ -10,3 +10,20 @@
 
 No es necesario importar SQL manualmente ni utilizar Composer o SSH.
 
+## Entorno local reproducible
+
+Requiere Docker Desktop con Docker Compose.
+
+1. Ejecutar `docker compose up --build`.
+2. Abrir `http://localhost:8080`.
+3. Usar estos datos de base:
+   - servidor: `db`
+   - puerto: `3306`
+   - base: `baresi`
+   - usuario: `baresi`
+   - contraseña: `baresi_local`
+
+Para reiniciar completamente el entorno local se puede ejecutar
+`docker compose down -v`. Esta acción elimina únicamente la base creada por
+Docker en este proyecto.
+

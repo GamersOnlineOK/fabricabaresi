@@ -29,11 +29,12 @@ header('Referrer-Policy: same-origin');
 header('Cache-Control: no-store');
 
 $requirements = [
-    'PHP 8.2 o superior' => version_compare(PHP_VERSION, '8.2.0', '>='),
+    'PHP 8.3 o superior' => version_compare(PHP_VERSION, '8.3.0', '>='),
     'Extensión PDO' => extension_loaded('pdo'),
     'Extensión PDO MySQL' => extension_loaded('pdo_mysql'),
     'Extensión mbstring' => extension_loaded('mbstring'),
     'Extensión OpenSSL' => extension_loaded('openssl'),
+    'Extensión JSON' => extension_loaded('json'),
     'Carpeta config escribible' => is_writable(BASE_PATH . '/config'),
     'Carpeta storage escribible' => is_writable(BASE_PATH . '/storage'),
 ];
@@ -65,7 +66,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'admin_password' => (string) ($_POST['admin_password'] ?? ''),
         ];
 
-        if ($input['db_name'] === '' || $input['db_user'] === '') {
+        if (
+            !preg_match('/^[a-zA-Z0-9._:-]+$/', $input['db_host'])
+            || $input['db_port'] < 1
+            || $input['db_port'] > 65535
+        ) {
+            $errors[] = 'El servidor o el puerto de MySQL no son válidos.';
+        }
+        if (
+            !preg_match('/^[a-zA-Z0-9_]+$/', $input['db_name'])
+            || $input['db_user'] === ''
+        ) {
             $errors[] = 'Completá la base y el usuario de MySQL.';
         }
         if ($input['company_name'] === '') {
@@ -167,26 +178,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ];
 
                 $configPhp = "<?php\nreturn " . var_export($config, true) . ";\n";
-                if (file_put_contents(
-                    BASE_PATH . '/config/config.local.php',
-                    $configPhp,
-                    LOCK_EX
-                ) === false) {
-                    throw new RuntimeException('No se pudo guardar la configuración.');
-                }
+                installer_write_atomic(BASE_PATH . '/config/config.local.php', $configPhp);
                 @chmod(BASE_PATH . '/config/config.local.php', 0640);
 
                 $lock = json_encode([
                     'version' => '0.1.0',
                     'installed_at' => date(DATE_ATOM),
                 ], JSON_PRETTY_PRINT);
-                if (file_put_contents(
-                    BASE_PATH . '/storage/installed.lock',
-                    $lock,
-                    LOCK_EX
-                ) === false) {
-                    throw new RuntimeException('No se pudo bloquear el instalador.');
-                }
+                installer_write_atomic(BASE_PATH . '/storage/installed.lock', (string) $lock);
 
                 unset($_SESSION['installer_csrf']);
                 $success = true;
@@ -201,6 +200,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 function installer_h(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
+
+function installer_write_atomic(string $path, string $contents): void
+{
+    $temporary = $path . '.tmp-' . bin2hex(random_bytes(6));
+    if (file_put_contents($temporary, $contents, LOCK_EX) === false) {
+        throw new RuntimeException('No se pudo escribir un archivo requerido.');
+    }
+    if (!rename($temporary, $path)) {
+        @unlink($temporary);
+        throw new RuntimeException('No se pudo finalizar la escritura de un archivo requerido.');
+    }
 }
 ?>
 <!doctype html>

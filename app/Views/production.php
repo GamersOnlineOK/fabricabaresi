@@ -1,0 +1,8 @@
+<header class="page-header"><div><span>Mesas</span><h1>Órdenes de producción</h1></div><p>Agrupadas por pedido y sector responsable.</p></header>
+<?php if ($confirmedOrders): ?><section class="panel"><h2>Pedidos confirmados para liberar</h2><div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha solicitada</th><th>Acción</th></tr></thead><tbody>
+<?php foreach ($confirmedOrders as $order): ?><tr><td><?= h($order['code']) ?></td><td><?= h($order['business_name']) ?></td><td><?= h($order['requested_date']) ?></td><td><form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="release"><input type="hidden" name="order_id" value="<?= h($order['id']) ?>"><button class="small">Liberar y descontar stock</button></form></td></tr><?php endforeach; ?>
+</tbody></table></div></section><?php endif; ?>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Orden</th><th>Pedido</th><th>Mesa</th><th>Ítems</th><th>Cantidad</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
+<?php foreach ($productionOrders as $row): ?><tr><td><?= h($row['code']) ?></td><td><?= h($row['order_code']) ?></td><td><?= h($row['sector_name']) ?></td><td><?= h($row['item_count']) ?></td><td><?= h($row['total_quantity']) ?></td><td><span class="status"><?= h($row['status']) ?></span></td><td>
+<?php if ($row['status'] !== 'TERMINADA'): ?><form method="post"><?= csrf_field() ?><input type="hidden" name="production_order_id" value="<?= h($row['id']) ?>"><button class="small">Marcar terminada</button></form><?php else: ?><?= h($row['finished_at']) ?><?php endif; ?></td></tr><?php endforeach; ?>
+</tbody></table></div></section>

@@ -1,0 +1,19 @@
+name: Validar aplicación
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir entorno
+        run: docker compose build app
+      - name: Iniciar MariaDB
+        run: docker compose up -d --wait db
+      - name: Ejecutar validaciones
+        run: docker compose run --rm app php tests/run.php
+
